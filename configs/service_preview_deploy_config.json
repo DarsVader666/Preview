@@ -1,0 +1,5 @@
+{
+    "output_entry_path":"./outputs",
+    "standard_content_repo":"./contents",
+    "custom_content_repo":"./custom_contents"
+}

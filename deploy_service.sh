@@ -102,7 +102,7 @@ fi
 SERVICE_DIR=$(dirname $(realpath "$0"))
 
 if [ -z "$DEPLOY_CONFIG" ]; then
-    DEPLOY_CONFIG=$SERVICE_DIR/configs/deploy_config.json
+    DEPLOY_CONFIG=$SERVICE_DIR/configs/service_preview_deploy_config.json
 fi
 
 if [ ! -f $DEPLOY_CONFIG ]; then
