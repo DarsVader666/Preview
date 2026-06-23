@@ -1,0 +1,86 @@
+.hidden {
+    display: none;
+}
+
+/* .view {
+    display: block;
+} */
+
+#view_build {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#view_build_title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#view_build_app_select,
+#service,
+#platform {
+    margin-bottom: 20px;
+    padding: 5px;
+    font-size: 16px;
+}
+
+.label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.label,
+input,
+select {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.inline-label {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.inline-control {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.child-control {
+    display: flex;
+    margin-left: 20px; /* Indent child options to show hierarchy */
+}
+
+#build_control_scroll_content {
+    overflow-y: auto;
+    height: calc(100vh - 320px);
+}
+#view_build input[type="text"] {
+    height: 1.8em;
+}
+
+.input-url, .app-input {
+    width: 1024px;
+    height: 1.8em;
+}
+
+.start-button {
+    padding: 5px 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    height: 3em;
+    width: 6em;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.start-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+

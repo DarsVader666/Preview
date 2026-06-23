@@ -1,0 +1,115 @@
+{
+    "name" : "General Pipeline Static for x64 (Stable)",
+    "description" : "A general pipeline is used to execute multiple plugins concurrently, supporting configuration and execution of internal plugins. However, it does not support enabling the trace_slice plugin.",
+    "stages" : [
+        {
+            "mainline_id" : "LOAD_CONFIG_DYNC",
+            "name" : "StageLoadConfigDync",
+            "attribute" : {
+                "alias" : "StageLoadNeededConfigs"
+            }
+        },
+        {
+            "mainline_id" : "UPDATE_CONFIGS_WITH_JQ",
+            "name" : "StageUpdateConfigsWithJQExpr",
+            "attribute" : {
+                "alias" : "StageUpdateConfigsWithJQExpr",
+                "config_home_path" : "${workspace}"
+            }
+        },
+        {
+            "mainline_id" : "INSERT_CUSTOM_ENV",
+            "name" : "StageOperateCustomEnvironment",
+            "attribute" : {
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "INSERT_LIB_ENV",
+            "name" : "StageOperateEnvironment",
+            "attribute" : {
+                "alias" : "StageInsertLibraryEnvironment",
+                "key" : "LD_LIBRARY_PATH", 
+                "value" : "${lepus_home}/lib/${platform}", 
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "INSERT_PLUGIN_HOME_ENV",
+            "name" : "StageOperateEnvironment",
+            "attribute" : {
+                "alias" : "StageInsertPluginHomeEnvironment",
+                "key" : "LEPUS_PLUGIN_CONFIG_HOME", 
+                "value" : "${workspace}", 
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "INSERT_LOAD_LIST",
+            "name" : "StageOperateLoadListEnvironment",
+            "attribute" : {
+                "alias" : "StageInsertLoadListEnvironment",
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "STATIC_ANALYSIS",
+            "name" : "StageStaticAnalysis"
+        },
+        {
+            "mainline_id" : "CLEAN_LIB_ENV",
+            "name" : "StageOperateEnvironment",
+            "attribute" : {
+                "alias" : "StageCleanLibraryEnvironment",
+                "key" : "LD_LIBRARY_PATH", 
+                "value" : "${lepus_home}/lib/${platform}", 
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_PLUGIN_HOME_ENV",
+            "name" : "StageOperateEnvironment",
+            "attribute" : {
+                "alias" : "StageCleanPluginHomeEnvironment",
+                "key" : "LEPUS_PLUGIN_CONFIG_HOME", 
+                "value" : "", 
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_LOAD_LIST",
+            "name" : "StageOperateLoadListEnvironment",
+            "attribute" : {
+                "alias" : "StageCleanLoadListEnvironment",
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_CUSTOM_ENV",
+            "name" : "StageOperateCustomEnvironment",
+            "attribute" : {
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "INIT_FILE_BUNDLE",
+            "name" : "StageInitFileBundle"
+        },
+        {
+            "mainline_id" : "MERGE_DEBUG_MARKER_OBJECT_NAMES",
+            "name" : "StageMergeDebugMarkerObjectNames"
+        },
+        {
+            "mainline_id" : "INIT_REPORT_BUNDLE",
+            "name" : "StageInitReport"
+        },
+        {
+            "mainline_id" : "PIPELINE_END",
+            "name" : "StageDebug",
+            "attribute" : {
+                "alias" : "StagePipelineEndPlaceholder",
+                "test_text" : "Placeholder stage at the end of the pipeline."
+            }
+        }
+    ]
+}

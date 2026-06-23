@@ -1,0 +1,192 @@
+{{/* Extension: Debug marker hierarchical navigation with folder structure */}}
+{{- $context := .context -}}
+{{- $navRoot := .navRoot -}}
+{{- $pageURL := .pageURL -}}
+{{- $page := .page -}}
+
+{{- if $navRoot -}}
+  {{- template "ext-sidebar-tree-with-markers" dict "context" $navRoot "level" 0 "page" $page "pageURL" $pageURL -}}
+{{- end -}}
+
+{{- define "ext-sidebar-tree-with-markers" -}}
+  {{- if ge .level 4 -}}{{- return -}}{{- end -}}
+  {{- $context := .context -}}
+  {{- $page := .page -}}
+  {{- $pageURL := .pageURL -}}
+  {{- $level := .level -}}
+  {{- with $items := union .context.RegularPages .context.Sections -}}
+    {{- $items = where $items "Params.sidebar.exclude" "!=" true -}}
+    {{- $items = $items.ByWeight -}}
+    {{- if eq $level 0 -}}
+      {{- range $items -}}
+        {{- if .Params.sidebar.separator -}}
+          <li class="[word-break:break-word] hx:mt-5 hx:mb-2 hx:px-2 hx:py-1.5 hx:text-sm hx:font-semibold hx:text-gray-900 hx:first:mt-0 hx:dark:text-gray-100"><span class="hx:cursor-default">{{ partial "utils/title" . }}</span></li>
+        {{- else -}}
+          {{- $active := eq $pageURL .RelPermalink -}}
+          {{- $shouldOpen := or (.Params.sidebar.open) (.IsAncestor $page) $active | default true -}}
+          <li class="{{ if $shouldOpen }}open{{ end }}">
+            {{- $linkTitle := partial "utils/title" . -}}
+            {{- if .IsSection -}}
+              {{- template "sidebar-item-link" dict "context" . "active" false "title" $linkTitle "link" .RelPermalink -}}
+              {{- template "ext-sidebar-tree-with-markers" dict "context" . "page" $page "pageURL" $pageURL "level" (add $level 1) -}}
+            {{- else -}}
+              {{- template "sidebar-item-link" dict "context" . "active" $active "title" $linkTitle "link" .RelPermalink -}}
+            {{- end -}}
+          </li>
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      <div class="hx:ltr:pr-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'>
+          {{- $sections := where $items "Kind" "section" -}}
+          {{- $pages := where $items "Kind" "page" -}}
+          {{- range $sections -}}
+            {{- $active := eq $pageURL .RelPermalink -}}
+            {{- $shouldOpen := or (.Params.sidebar.open) (.IsAncestor $page) $active | default true -}}
+            {{- $linkTitle := partial "utils/title" . -}}
+            <li class="hx:flex hx:flex-col {{ if $shouldOpen }}open{{ end }}">
+              {{- template "sidebar-item-link" dict "context" . "active" $active "title" $linkTitle "link" .RelPermalink -}}
+              {{- template "ext-sidebar-tree-with-markers" dict "context" . "page" $page "pageURL" $pageURL "level" (add $level 1) -}}
+            </li>
+          {{- end -}}
+          {{- if gt (len $pages) 0 -}}
+            {{- template "ext-sidebar-marker-group" dict "pages" $pages "depth" 0 "pageURL" $pageURL -}}
+          {{- end -}}
+        </ul>
+      </div>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- define "ext-sidebar-marker-group" -}}
+  {{- $pages := .pages -}}
+  {{- $depth := .depth -}}
+  {{- $pageURL := .pageURL -}}
+  {{- /* Unified chronological ordering preserving weight across groups & leaves.
+        Algorithm:
+        1. Sort all pages by Weight ascending.
+        2. Scan, forming consecutive runs for the same segment name (when markerPath length > depth).
+           A run ends when segment changes or a leaf (path length == depth+1 or no path) is encountered.
+        3. Convert each run to an entry with its minimum weight; leaf pages become individual entries.
+        4. Sort entries again by min weight to ensure groups never appear after a later-weight leaf.
+        This fixes earlier anomaly where a leaf (e.g. Pass 246) appeared before lower-weight grouped passes.
+  */ -}}
+  {{- $sorted := sort $pages "Weight" "asc" -}}
+  {{- /* Build runs: each run groups consecutive pages sharing the same segment name at this depth.
+        A run may contain:
+          - leafPages: pages whose markerPath length == depth+1 (terminal at this level)
+          - deeperPages: pages with longer markerPath (need recursion)
+        Pages without a path segment at this depth become standalone leaf entries outside any run.
+        This restores marker (segment) headers even for sequences that only have leaf pages, fixing the
+        earlier loss of headers for FRDGBuilder::Execute passes (e.g. 152,172...) while preserving ordering. */ -}}
+  {{- $runs := slice -}}
+  {{- $cur := dict "name" "" "leafPages" (slice) "deeperPages" (slice) -}}
+  {{- range $sorted -}}
+    {{- $path := .Params.debug.markerPath -}}
+    {{- $hasSeg := and $path (gt (len $path) $depth) -}}
+    {{- if $hasSeg -}}
+      {{- $seg := index $path $depth -}}
+      {{- $isLeaf := eq (len $path) (add $depth 1) -}}
+      {{- if ne (index $cur "name") $seg -}}
+        {{- /* Flush previous run if it has a name */ -}}
+        {{- if ne (index $cur "name") "" -}}
+          {{- $runs = $runs | append (dict "kind" "run" "name" (index $cur "name") "leafPages" (index $cur "leafPages") "deeperPages" (index $cur "deeperPages")) -}}
+        {{- end -}}
+        {{- $cur = dict "name" $seg "leafPages" (slice) "deeperPages" (slice) -}}
+      {{- end -}}
+      {{- if $isLeaf -}}
+        {{- $cur = merge $cur (dict "leafPages" ((index $cur "leafPages") | append .)) -}}
+      {{- else -}}
+        {{- $cur = merge $cur (dict "deeperPages" ((index $cur "deeperPages") | append .)) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- /* Page without segment at this depth: standalone leaf (flush current run first). */ -}}
+      {{- if ne (index $cur "name") "" -}}
+        {{- $runs = $runs | append (dict "kind" "run" "name" (index $cur "name") "leafPages" (index $cur "leafPages") "deeperPages" (index $cur "deeperPages")) -}}
+        {{- $cur = dict "name" "" "leafPages" (slice) "deeperPages" (slice) -}}
+      {{- end -}}
+      {{- $runs = $runs | append (dict "kind" "loose-leaf" "page" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if ne (index $cur "name") "" -}}
+    {{- $runs = $runs | append (dict "kind" "run" "name" (index $cur "name") "leafPages" (index $cur "leafPages") "deeperPages" (index $cur "deeperPages")) -}}
+  {{- end -}}
+  {{- /* Decorate entries with weight for global ordering. */ -}}
+  {{- $entries := slice -}}
+  {{- range $runs -}}
+    {{- if eq .kind "loose-leaf" -}}
+      {{- $w := .page.Weight | default 0 -}}
+      {{- $title := partial "utils/title" .page -}}
+      {{- $entries = $entries | append (dict "type" "leaf" "weight" $w "page" .page "title" $title) -}}
+    {{- else if eq .kind "run" -}}
+      {{- $minW := 999999 -}}
+      {{- range .leafPages -}}
+        {{- $pw := .Weight | default 0 -}}
+        {{- if lt $pw $minW -}}{{- $minW = $pw -}}{{- end -}}
+      {{- end -}}
+      {{- range .deeperPages -}}
+        {{- $pw := .Weight | default 0 -}}
+        {{- if lt $pw $minW -}}{{- $minW = $pw -}}{{- end -}}
+      {{- end -}}
+      {{- if eq $minW 999999 -}}{{- $minW = 0 -}}{{- end -}}
+      {{- $entries = $entries | append (dict "type" "group" "weight" $minW "name" .name "leafPages" .leafPages "deeperPages" .deeperPages) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $entries = sort $entries "weight" "asc" -}}
+  {{- range $entries -}}
+    {{- if eq .type "leaf" -}}
+      {{- $active := eq $pageURL .page.RelPermalink -}}
+      <li class="hx:whitespace-nowrap"{{ with .page.Params.sidebar_color }} style="{{ printf "border-left:5px solid %s" . | safeCSS }}"{{ end }}>{{- template "sidebar-item-link" dict "context" .page "active" $active "title" .title "link" .page.RelPermalink -}}</li>
+    {{- else if eq .type "group" -}}
+      <li class="hx:mt-5 hx:mb-2 hx:px-2 hx:py-1.5 hx:text-sm hx:font-semibold hx:text-gray-900 hx:first:mt-0 hx:dark:text-gray-100 hx:whitespace-nowrap"><span class="hx:cursor-default hx:whitespace-nowrap" title="Debug Marker Level {{ $depth }}">{{ .name }}</span></li>
+      <div class="hx:ltr:pr-0 hx:overflow-visible">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-["" ] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'>
+          {{- /* Build deeper sub-runs (next depth) merging consecutive pages sharing next segment to avoid duplicate headers. */ -}}
+          {{- $deepSorted := sort .deeperPages "Weight" "asc" -}}
+          {{- $subRuns := slice -}}
+          {{- $subName := "" -}}
+          {{- $subPages := slice -}}
+          {{- range $deepSorted -}}
+            {{- $pPath := .Params.debug.markerPath -}}
+            {{- $nextSeg := index $pPath (add $depth 1) -}}
+            {{- if or (eq $subName "") (eq $subName $nextSeg) -}}
+              {{- $subName = $nextSeg -}}
+              {{- $subPages = $subPages | append . -}}
+            {{- else -}}
+              {{- $subRuns = $subRuns | append (dict "name" $subName "pages" $subPages) -}}
+              {{- $subName = $nextSeg -}}
+              {{- $subPages = slice . -}}
+            {{- end -}}
+          {{- end -}}
+          {{- if ne $subName "" -}}
+            {{- $subRuns = $subRuns | append (dict "name" $subName "pages" $subPages) -}}
+          {{- end -}}
+          {{- /* Decorate internal entries (leaf pages + deeper sub-runs) with weight for chronological merge. */ -}}
+          {{- $internal := slice -}}
+          {{- range .leafPages -}}
+            {{- $internal = $internal | append (dict "kind" "leaf" "weight" (.Weight | default 0) "page" .) -}}
+          {{- end -}}
+          {{- range $subRuns -}}
+            {{- $minW := 999999 -}}
+            {{- range .pages -}}
+              {{- $pw := .Weight | default 0 -}}
+              {{- if lt $pw $minW -}}{{- $minW = $pw -}}{{- end -}}
+            {{- end -}}
+            {{- if eq $minW 999999 -}}{{- $minW = 0 -}}{{- end -}}
+            {{- $internal = $internal | append (dict "kind" "deepGroup" "weight" $minW "pages" .pages) -}}
+          {{- end -}}
+          {{- range (sort $internal "weight" "asc") -}}
+            {{- if eq .kind "leaf" -}}
+              {{- $lp := .page -}}
+              {{- $active := eq $pageURL $lp.RelPermalink -}}
+              <li class="hx:whitespace-nowrap"{{ with $lp.Params.sidebar_color }} style="{{ printf "border-left:5px solid %s" . | safeCSS }}"{{ end }}>{{- template "sidebar-item-link" dict "context" $lp "active" $active "title" (partial "utils/title" $lp) "link" $lp.RelPermalink -}}</li>
+            {{- else if eq .kind "deepGroup" -}}
+              {{- template "ext-sidebar-marker-group" dict "pages" .pages "depth" (add $depth 1) "pageURL" $pageURL -}}
+            {{- end -}}
+          {{- end -}}
+        </ul>
+      </div>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+

@@ -1,0 +1,118 @@
+{
+    "name" : "General Pipeline Binary for Android (Root Only)",
+    "description" : "A binary pipeline supporting for Core Analyzer plugin.",
+    "stages" : [
+        {
+            "mainline_id" : "LOAD_CONFIG_DYNC",
+            "name" : "StageLoadConfigDync",
+            "attribute" : {
+                "alias" : "StageLoadNeededConfigs"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_ENV_BEFORE_START",
+            "name" : "StageOperateLepusEnvironment",
+            "attribute" : {
+                "alias" : "StageDisableLepusLayer",
+                "manifest_path" : "${remote_workspace}",
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "DISABLE_VULKAN_HWUI",
+            "name" : "StageOperateEnvironment",
+            "attribute" : {
+                "alias" : "StageDisableVulkanHWUI",
+                "key" : "debug.hwui.renderer",
+                "value" : "skiagl",
+                "operate" : "insert",
+                "is_setting" : false
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_WORKSPACE_BEFORE_START",
+            "name" : "StageRemoveRemoteFiles",
+            "attribute" : {
+                "paths" : 
+                [
+                    "${remote_workspace}/*"
+                ]
+            }
+        },
+        {
+            "mainline_id" : "INSERT_CUSTOM_ENV",
+            "name" : "StageOperateCustomEnvironment",
+            "attribute" : {
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "ENABLE_LAYER",
+            "name" : "StageOperateLepusEnvironment",
+            "attribute" : {
+                "manifest_path" : "${remote_workspace}",
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "INSERT_LOAD_LIST",
+            "name" : "StageOperateLoadListEnvironment",
+            "attribute" : {
+                "alias" : "StageInsertLoadListEnvironment",
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "PUSH_FILES",
+            "name" : "StagePushFiles",
+            "attribute" : {
+                "src_dest_dict" : {
+                    "${lepus_home}/lib/android/liblepus_core.so" : "/data/local/debug/vulkan/liblepus_core.so",
+                    "${lepus_home}/lib/android/libVkLayer_arm_lepus.so" : "/data/local/debug/vulkan/libVkLayer_arm_lepus.so",
+                    "${lepus_home}/lib/android/libplugin_core_analyzer.so" : "/data/local/debug/vulkan/libplugin_core_analyzer.so",
+                    "${lepus_home}/lib/android/libplugin_image_snapshot.so" : "/data/local/debug/vulkan/libplugin_image_snapshot.so",
+                    "${lepus_home}/lib/android/libplugin_debugger.so" : "/data/local/debug/vulkan/libplugin_debugger.so",
+                    "${workspace}/config_*.json" : "${remote_workspace}",
+                    "${workspace}/lepus_plugin_*_manifest.json" : "${remote_workspace}"
+                }
+            }
+        },
+        {
+            "mainline_id" : "RUN_BINARY_APP",
+            "name" : "StageRunBinaryApp"
+        },
+        {
+            "mainline_id" : "PULL_FILES",
+            "name" : "StagePullAllOutputs"
+        },
+        {
+            "mainline_id" : "CLEAN_WORKSPACE",
+            "name" : "StageRemoveRemoteFiles",
+            "attribute" : {
+                "paths" : 
+                [
+                    "/data/local/debug/vulkan/liblepus_core.so",
+                    "/data/local/debug/vulkan/libVkLayer_arm_lepus.so",
+                    "/data/local/debug/vulkan/libplugin_debugger.so",
+                    "${remote_workspace}"
+                ]
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_LOAD_LIST",
+            "name" : "StageOperateLoadListEnvironment",
+            "attribute" : {
+                "alias" : "StageCleanLoadListEnvironment",
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "DISABLE_LAYER",
+            "name" : "StageOperateLepusEnvironment",
+            "attribute" : {
+                "manifest_path" : "${remote_workspace}",
+                "operate" : "clean"
+            }
+        }
+    ]
+}

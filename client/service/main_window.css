@@ -1,0 +1,170 @@
+body {
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box; /* Ensure all elements use border-box */
+}
+
+#tab_view {
+    display: none;
+}
+
+#sidebar {
+    width: 3.5%;
+    background-color: #333;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#sidebar div {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+    cursor: pointer;
+}
+
+#sidebar .active {
+    background-color: #555;
+}
+
+#outliner {
+    width: 10%;
+    background-color: #444;
+    color: #fff;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#outliner_title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #bbb;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.divider {
+    border-bottom: 1px solid #555;
+    margin-bottom: 10px;
+}
+
+#main_view {
+    width: 86.5%;
+    background-color: #ffffff;
+    padding: 10px;
+    margin: 10px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+#property {
+    width: 300px;
+    background-color: #f0f0f0;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.hidden {
+    display: none;
+}
+
+.tree {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.tree li {
+    padding: 5px;
+    width: 100%;
+    display: block;
+}
+
+.tree li:hover {
+    background-color: #555;
+}
+
+.tree .selected {
+    background-color: #777;
+    border: 1px solid #bbb;
+    width: calc(100% - 12px);
+}
+
+.tree ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+.tree li>span {
+    display: block;
+    width: 100%;
+}
+
+.tree .caret::before {
+    content: ">";
+    color: #bbb;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.tree .caret-down::before {
+    content: ">";
+    transform: rotate(90deg);
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+    position: absolute;
+    bottom: 25.5%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    background-color: #f0f0f0;
+    box-sizing: border-box;
+}
+
+.tab.active {
+    background-color: #fff;
+    border: 2px solid #000000;
+}
+
+.tab-content {
+    display: none;
+    height: 25%;
+    width: 99%;
+    border: 1px solid #000000;
+    position: absolute; 
+    bottom: 1.0%;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+#terminal {
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    height: 100%;
+    /* background-color: #ff0000; */
+    /* color: #000000; */
+    overflow-y: auto;
+    padding: 10px;
+    box-sizing: border-box;
+    font-family: monospace;
+    border: 1px solid #333;
+}
+

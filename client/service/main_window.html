@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Lepus Service</title>
+    <link rel="stylesheet" href="main_window.css">
+    <link rel="stylesheet" href="node_modules/@xterm/xterm/css/xterm.css">
+    <link rel="stylesheet" href="view_alert.css">
+    <link rel="stylesheet" href="view_build.css">
+    <link rel="stylesheet" href="view_status.css">
+    <script src="node_modules/@xterm/xterm/lib/xterm.js"></script>
+</head>
+
+<body>
+    <div id="sidebar">
+        <div id="tab_job" class="active">J</div>
+        <div id="tab_view">V</div>
+    </div>
+    <div id="outliner">
+        <label id="outliner_title">JOBS</label>
+        <div class="divider"></div>
+        <div id="outliner_job">
+            <ul class="tree">
+                <li>
+                    <span class="caret caret-down selected">Operation</span>
+                    <ul class="nested">
+                        <li id="status">Status</li>
+                        <li id="build">Build</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div id="outliner_view" class="hidden">
+        </div>
+    </div>
+    <div id="alert_view" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" id="close_modal">&times;</span>
+            <p id="modal_message">This is a custom modal!</p>
+            <button id="modal_ok_button">OK</button>
+        </div>
+        <script src="view_alert.js"></script>
+    </div>
+    <div id="main_view">
+        <div id="view_build" class="view">
+            <div id="build_control_scroll_content">
+                <select id="app_select">
+                    <option value="trace_replay">Trace Replay</option>
+                    <option value="vulkan_app">App</option>
+                </select>
+                <div id="trace_replay_controls">
+                    <label class="label" for="content_url">CONTENT URL</label>
+                    <input type="text" id="content_url" class="input-url" name="content_url">
+                </div>
+                <div id="vulkan_app_controls">
+                    <label class="label" for="vulkan_app">APP PATH</label>
+                    <input type="text" id="vulkan_app" class="app-input" name="vulkan_app">
+                    <label class="label" for="app_args">APP ARGS</label>
+                    <input type="text" id="app_args" class="app-input" name="app_args">
+                    <label class="label" for="app_env">APP ENVIRONMENT VARS</label>
+                    <input type="text" id="app_env" class="app-input" name="app_env">
+                </div>
+                <div id="lepus_options">
+                    <label class="inline-label" for="platform">PLATFORM</label>
+                    <input type="text" id="platform" name="platform" value="android" disabled>
+                    <div id='static_analysis_option'>
+                        <label class="inline-label" for="platform">STATIC ANALYSIS</label>
+                        <input type="checkbox" id="static_analysis" name="static_analysis">
+                    </div>
+                    <div id='skip_archive_option'>
+                        <label class="inline-label" for="platform">SKIP ARCHIVE</label>
+                        <input type="checkbox" id="skip_archive" name="skip_archive">
+                    </div>
+                    <label class="label" for="service">FEATURES</label>
+                    <div id="renderpass_analysis_option">
+                        <div class="inline-control">
+                            <input type="checkbox" id="renderpass_analysis" name="renderpass_analysis">
+                            <label class="inline-label" for="renderpass_analysis">RENDERPASS ANALYSIS</label>
+                        </div>
+                        <div id="renderpass_analysis_child_options" class="hidden">
+                            <div class="child-control">
+                                <label class="inline-label" for="target_frames_rp">target frames</label>
+                                <input type="text" id="target_frames_rp" name="target_frames_rp">
+                            </div>
+                            <div class="child-control">
+                                <label class="inline-label" for="ai">ai</label>
+                                <input type="checkbox" id="ai" name="ai">
+                            </div>
+                            <div class="child-control">
+                                <label class="inline-label" for="as_resource_footprint">as resource footprint</label>
+                                <input type="checkbox" id="as_resource_footprint" name="as_resource_footprint">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="trace_slice_option">
+                        <div class="inline-control">
+                            <input type="checkbox" id="trace_slice" name="trace_slice">
+                            <label class="inline-label" for="trace_slice">TRACE SLICE (RUN INDEPENDENTLY)</label>
+                        </div>
+                        <div id="trace_slice_child_options" class="hidden">
+                            <div class="child-control">
+                                <label class="inline-label" for="target_frames_ts">target frames</label>
+                                <input type="text" id="target_frames_ts" name="target_frames_ts">
+                            </div>
+                            <div class="child-control" id="pass_id_div">
+                                <label class="inline-label" for="pass_id">pass id: </label>
+                                <input type="number" id="pass_id" name="pass_id" min="0" step="1">
+                            </div>
+                            <div class="child-control" id="pass_count_div">
+                                <label class="inline-label" for="pass_count">pass count: </label>
+                                <input type="number" id="pass_count" name="pass_count" min="-1" step="1">
+                            </div>
+                            <div class="child-control">
+                                <label class="inline-label" for="sequence">sequence</label>
+                                <input type="checkbox" id="sequence" name="sequence">
+                            </div>
+                            <div class="child-control">
+                                <label class="inline-label" for="trace_slice_optional_args">optional args</label>
+                                <input type="checkbox" id="trace_slice_optional_args" name="trace_slice_optional_args">
+                            </div>
+                            <div id="trace_slice_optional_args_div" class="hidden">
+                                <div class="child-control">
+                                    <label class="inline-label" for="renderpass_report_build_id">renderpass report build id</label>
+                                    <input type="number" id="renderpass_report_build_id" name="renderpass_report_build_id">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="memory_profiler_option">
+                        <div class="inline-control">
+                            <input type="checkbox" id="memory_profiler" name="memory_profiler">
+                            <label class="inline-label" for="memory_profiler">MEMORY PROFILER</label>
+                        </div>
+                        <div id="memory_profiler_child_options" class="hidden">
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div id="submit_area">
+                    <button id="start_button" class="start-button">Start</button>
+                </div>
+            </div>
+        </div>
+        <script src="view_build.js"></script>
+        <div id="view_status" class="view">
+            <table class="job-table">
+                <thead>
+                    <tr>
+                        <th class="current-job">Active</th>
+                        <th class="date">Date</th>
+                        <th class="id">Job ID</th>
+                        <th class="result">Result</th>
+                        <th class="report">Report</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        <script src="view_status.js"></script>
+        <div id="tab_window" class="tabs">
+            <div class="tab active" tab-name="tab_content_log">LOG</div>
+        </div>
+        <div id="tab_content_log" class="tab-content active">
+            <ternimal id="terminal"></ternimal>
+        </div>
+    </div>
+
+    <script>
+        let terminal;
+        function activateTab(tabId, outlinerId, title) {
+            document.querySelectorAll('#sidebar div').forEach(div => div.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('#outliner > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById(outlinerId).classList.remove('hidden');
+            document.getElementById('outliner_title').textContent = title;
+        }
+
+        document.getElementById('tab_job').addEventListener('click', function () {
+            activateTab('tab_job', 'outliner_job', 'JOBS');
+        });
+
+        document.getElementById('tab_view').addEventListener('click', function () {
+            activateTab('tab_view', 'outliner_view', 'VIEW');
+        });
+
+        activateTab('tab_job', 'outliner_job', 'JOBS');
+
+        var toggler = document.getElementsByClassName("caret");
+        for (var i = 0; i < toggler.length; i++) {
+            toggler[i].addEventListener("click", function () {
+                this.parentElement.querySelector(".nested").classList.toggle("hidden");
+                this.classList.toggle("caret-down");
+            });
+        }
+
+        var items = document.querySelectorAll('.tree li > span, .tree li > ul > li');
+        items.forEach(item => {
+            item.addEventListener('click', function (event) {
+                items.forEach(i => i.classList.remove('selected'));
+                this.classList.add('selected');
+                event.stopPropagation(); 
+            });
+        });
+
+        function loadView(parent_id, view_id, data) {
+            const parentElement = document.getElementById(parent_id);
+            parentElement.querySelectorAll('.view').forEach(div => {
+                div.style.display = 'none'
+                console.log('Hiding element:', div);
+            });
+            const viewElement = document.getElementById(view_id);
+            viewElement.style.display = 'block';
+            const d = { view: view_id, data: data };
+            document.dispatchEvent(new CustomEvent('view-loaded', { detail: d }));
+        }
+
+        document.getElementById('status').addEventListener('click', function () {
+            loadView('main_view', 'view_status');
+        });
+
+        document.getElementById('build').addEventListener('click', function () {
+            loadView('main_view', 'view_build');
+        });
+
+        document.addEventListener('job-added', (event) => {
+            document.getElementById('status').click();
+        });
+
+        document.addEventListener('job-id-clicked', (event) => {
+            loadView('main_view', 'view_build', event.detail);
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+
+                    tab.classList.add('active');
+                    document.getElementById(tab.getAttribute('tab-name')).classList.add('active');
+                });
+            });
+
+            window.electron.ipcRenderer.on('job-completed', (event, result, log) => {
+                document.getElementById('start_button').disabled = false;;
+                onCurrentJobCompleted(result.result, log);
+            });
+
+            document.getElementById('status').click();
+
+            terminal = new Terminal({
+                theme: {
+                    background: '#FFFFFF',
+                    foreground: '#000000',
+                    selectionBackground: '#000000',
+                    selectionForeground: '#FFFFFF'
+                },
+                cols: 176
+            });
+            terminal.open(document.getElementById('terminal'));
+            terminal.write('Hello Lepus!\r\n');
+            terminal.onSelectionChange(() => {
+                if (terminal.hasSelection()) {
+                    const selectedText = terminal.getSelection();
+                    navigator.clipboard.writeText(selectedText).then(() => {
+                        console.log('Text copied to clipboard:', selectedText);
+                    }).catch(err => {
+                        console.error('Failed to copy text:', err);
+                    });
+                }
+            });
+            window.electron.ipcRenderer.on('job-log', (event, { type, data }) => {
+                data = data.replace(/\n/g, '\r\n');
+                if (type === 'stdout') {
+                    terminal.write(`\x1b[32m${data}\x1b[0m`);
+                } else if (type === 'stderr') {
+                    terminal.write(`\x1b[31m${data}\x1b[0m`);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,6 @@
+{{- $variant := .variant | default "desktop" -}}
+{{- /* Blank skeleton placeholder. The external sidebar loader replaces this node
+       in place. Kept text-free so that on a cold cache (the rare path where the
+       fragment must be fetched after first paint) the user sees empty sidebar
+       space rather than a "Loading sidebar..." flash. */ -}}
+<li class="lepus-sidebar-loader-item" data-lepus-sidebar-loader="{{ $variant }}" aria-hidden="true"></li>

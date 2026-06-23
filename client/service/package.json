@@ -1,0 +1,17 @@
+{
+  "name": "lepus",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .  --no-sandbox"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@electron/remote": "^2.1.2",
+    "@xterm/xterm": "^5.5.0",
+    "electron": "^35.0.2"
+  }
+}

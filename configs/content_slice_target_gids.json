@@ -1,0 +1,762 @@
+{
+    "Antutu3DBench_11_OB4/1080x2424/coastlinehd_offscreen_10fps": [
+        {
+            "slice_cmd_buf_begin_id": 4029,
+            "slice_pass_start_id": 28,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 4029,
+            "slice_pass_start_id": 21,
+            "slice_pass_count": 1
+        }
+    ],
+    "Antutu3DBench_11_OB4/1080x2408/seasons_offscreen_10fps": [
+        {
+            "slice_cmd_buf_begin_id": 2194,
+            "slice_pass_start_id": 32,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 2194,
+            "slice_pass_start_id": 25,
+            "slice_pass_count": 1
+        }
+    ],
+    "mtkMoonlightblade_20220303/2400x1080/dong_yue": [
+        {
+            "begin_gid": 227269,
+            "end_gid": 228827
+        },
+        {
+            "begin_gid": 228929,
+            "end_gid": 228929
+        }
+    ],
+    "ZenlessZoneZero_1.0.0/810x1800/lumina_square": [
+        {
+            "begin_gid": 1687731,
+            "end_gid": 1687733
+        },
+        {
+            "begin_gid": 1687777,
+            "end_gid": 1687777
+        }
+    ],
+    "ZenlessZoneZero_1.0.0/810x1800/battle": [
+        {
+            "begin_gid": 1728891,
+            "end_gid": 1728893
+        },
+        {
+            "begin_gid": 1728937,
+            "end_gid": 1728937
+        }
+    ],
+    "GPUScore_2.0.6/2268x1080/invitro2_omm": [
+        {
+            "slice_cmd_buf_begin_id": 3172,
+            "slice_pass_start_id": 13,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 3174,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 3175,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        }
+    ],
+    "GenshinImpact_5.8.0/1920x864/xumi_run": [
+        {
+            "slice_cmd_buf_begin_id": 1542,
+            "slice_pass_start_id": 7,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1542,
+            "slice_pass_start_id": 9,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1542,
+            "slice_pass_start_id": 10,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1542,
+            "slice_pass_start_id": 11,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1542,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1542,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        }
+    ],
+    "Antutu3DBench_10.0.1_beta4/2400x1080/coastlineHD_fastforward2offscreen": [
+        {
+            "begin_gid": 21624121,
+            "end_gid": 21624561
+        },
+        {
+            "begin_gid": 21623698,
+            "end_gid": 21623698
+        }
+    ],
+    "Antutu3DBench_10.0.1_beta4/2400x1080/seasons_fastforward2offscreen": [
+        {
+            "begin_gid": 8719802,
+            "end_gid": 8721050
+        },
+        {
+            "begin_gid": 8717875,
+            "end_gid": 8717875
+        }
+    ],
+    "3DMark_2.6.5005/1440x2560/solarbayExtreme_rq_5fps": [
+        {
+            "slice_cmd_buf_begin_id": 1143,
+            "slice_pass_start_id": 8,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1144,
+            "slice_pass_start_id": 25,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1144,
+            "slice_pass_start_id": 9,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1144,
+            "slice_pass_start_id": 10,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1142,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1142,
+            "slice_pass_start_id": 3,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1144,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1144,
+            "slice_pass_start_id": 11,
+            "slice_pass_count": 1
+        }
+    ],
+    "3DMark_2.6.5005/1440x2560/solarbayExtreme_rtp_5fps": [
+        {
+            "slice_cmd_buf_begin_id": 1146,
+            "slice_pass_start_id": 8,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1147,
+            "slice_pass_start_id": 8,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1147,
+            "slice_pass_start_id": 24,
+            "slice_pass_count": 1
+        }
+    ],
+    "SkyChildrenOfTheLight_0.23.1/2400x1080/beach_run": [
+        {
+            "slice_cmd_buf_begin_id": 9587,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        }
+    ],
+    "StarRail_2.2/1080x2400/admin_district_vk": [
+        {
+            "slice_cmd_buf_begin_id": 64076,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 64104,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 64072,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 64072,
+            "slice_pass_start_id": 65,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 64072,
+            "slice_pass_start_id": 3,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 64072,
+            "slice_pass_start_id": 4,
+            "slice_pass_count": 1
+        }
+    ],
+    "mtkCrystalBunny_20230106/720x1508/720p_defer_rq_gfxr": [
+        {
+            "slice_cmd_buf_begin_id": 23,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        }
+    ],
+    "Justice_1.2.1/1080x2400/fsr_gpu_driven": [
+        {
+            "begin_gid": 3753185,
+            "end_gid": 3753187
+        },
+        {
+            "begin_gid": 3753082,
+            "end_gid": 3753082
+        }
+    ],
+    "3DMark_2.3/1080x2268/solarbay_rq_devicebuild_5fps_gfxr": [
+        {
+            "slice_cmd_buf_begin_id": 1400,
+            "slice_pass_start_id": 6,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1401,
+            "slice_pass_start_id": 22,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1401,
+            "slice_pass_start_id": 5,
+            "slice_pass_count": 1
+        }
+    ],
+    "3DMark_1.0.2.1/1080x2322/punta_2state_fixFps5": [
+        {
+            "slice_cmd_buf_begin_id": 590,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 592,
+            "slice_pass_start_id": 7,
+            "slice_pass_count": 1
+        }
+    ],
+    "TencentCallOfDutyMobile_20221109/1532x720/warzone_RayQuery_devicebuild": [
+        {
+            "begin_gid": 239136,
+            "end_gid": 241336
+        }
+    ],
+    "mtkSummonersWarChronicles_20241105/2400x1080/destroyed_wagon": [
+        {
+            "slice_cmd_buf_begin_id": 10001,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 9999,
+            "slice_pass_start_id": 38,
+            "slice_pass_count": 1
+        }
+    ],
+    "mtkMihoyo2026ProjectA_29082024/1544x720/multidrawoff": [
+        {
+            "slice_cmd_buf_begin_id": 546,
+            "slice_pass_start_id": 118,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 546,
+            "slice_pass_start_id": 76,
+            "slice_pass_count": 1
+        }
+    ],
+    "CyberRoom_1.1.1/1352x600/inside_hwRT": [
+        {
+            "slice_cmd_buf_begin_id": 39952,
+            "slice_pass_start_id": 41,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 39945,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 39952,
+            "slice_pass_start_id": 35,
+            "slice_pass_count": 1
+        }
+    ],
+    "Antutu3DBench_10.0.5_OB5/2280x1080/fisheye": [
+        {
+            "begin_gid": 72632,
+            "end_gid": 72642
+        }
+    ],
+    "Antutu3DBench_10.0.5_OB5/2280x1080/blur": [
+        {
+            "begin_gid": 9700,
+            "end_gid": 9708
+        },
+        {
+            "begin_gid": 9681,
+            "end_gid": 9681
+        }
+    ],
+    "InfinityNikki_1.2.4/720x1600/wishtown": [
+        {
+            "slice_cmd_buf_begin_id": 5115,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 5114,
+            "slice_pass_start_id": 115,
+            "slice_pass_count": 1
+        }
+    ],
+    "GPUScore_1.0.0/2560x1440/expedition_vrs_targetfps10": [
+        {
+            "begin_gid": 117262,
+            "end_gid": 117907
+        },
+        {
+            "begin_gid": 117911,
+            "end_gid": 117911
+        }
+    ],
+    "mtkZenlessZoneZero_20241015/1800x810/lumina_square_run": [
+        {
+            "slice_cmd_buf_begin_id": 9123,
+            "slice_pass_start_id": 103,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 9123,
+            "slice_pass_start_id": 113,
+            "slice_pass_count": 1
+        }
+    ],
+    "GFXBench50_pc2/2560x1440/aztec_high_100ms": [
+        {
+            "begin_gid": 956988,
+            "end_gid": 960503
+        },
+        {
+            "begin_gid": 960647,
+            "end_gid": 960689
+        },
+        {
+            "begin_gid": 960856,
+            "end_gid": 960856
+        },
+        {
+            "begin_gid": 953661,
+            "end_gid": 954591
+        },
+        {
+            "begin_gid": 954593,
+            "end_gid": 954973
+        }
+    ],
+    "GFXBench50_pc2/1920x1080/aztec_normal_100ms": [
+        {
+            "begin_gid": 311304,
+            "end_gid": 313625
+        },
+        {
+            "begin_gid": 313918,
+            "end_gid": 313918
+        }
+    ],
+    "GPUScore_1.0/2322x1080/breakinglimit_5fps": [
+        {
+            "slice_cmd_buf_begin_id": 9548,
+            "slice_pass_start_id": 10,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 9548,
+            "slice_pass_start_id": 16,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 9552,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        }
+    ],
+    "GPUScore_1.0/1280x720/expedition_rq_devicebuild_gfxr": [
+        {
+            "slice_cmd_buf_begin_id": 1335,
+            "slice_pass_start_id": 3,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 1335,
+            "slice_pass_start_id": 11,
+            "slice_pass_count": 1
+        }
+    ],
+    "GPUScore_1.0/1280x720/relic_of_life_rq_devicebuild_gfxr": [
+        {
+            "slice_cmd_buf_begin_id": 885,
+            "slice_pass_start_id": 43,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 885,
+            "slice_pass_start_id": 45,
+            "slice_pass_count": 1
+        }
+    ],
+    "Roblox_2.543.567/675x1450/brokenbonesIV_vulkan": [
+        {
+            "begin_gid": 520057,
+            "end_gid": 520480
+        }
+    ],
+    "mtkZenlessZoneZero_20250121_v1.5/1800x810/stand": [
+        {
+            "slice_cmd_buf_begin_id": 15408,
+            "slice_pass_start_id": 61,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 15408,
+            "slice_pass_start_id": 97,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 15408,
+            "slice_pass_start_id": 71,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 15408,
+            "slice_pass_start_id": 72,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 15408,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 15408,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        }
+    ],
+    "Mori_1.0.0/1600x720/outside": [
+        {
+            "slice_cmd_buf_begin_id": 13593,
+            "slice_pass_start_id": 35,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 13598,
+            "slice_pass_start_id": 6,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 13593,
+            "slice_pass_start_id": 20,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 13593,
+            "slice_pass_start_id": 21,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 13588,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 13588,
+            "slice_pass_start_id": 3,
+            "slice_pass_count": 1
+        }
+    ],
+    "Mori_1.0.0/1600x720/tree_hollow_raytracing": [
+        {
+            "slice_cmd_buf_begin_id": 14571,
+            "slice_pass_start_id": 40,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 14575,
+            "slice_pass_start_id": 11,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 14566,
+            "slice_pass_start_id": 19,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 14571,
+            "slice_pass_start_id": 26,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 14561,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 14561,
+            "slice_pass_start_id": 3,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 14571,
+            "slice_pass_start_id": 34,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 14576,
+            "slice_pass_start_id": 23,
+            "slice_pass_count": 1
+        }
+    ],
+    "FantasyKingdom_4.0/1080x2400/highsetting_zoomedin_GDRon_GPUOoff": [
+        {
+            "slice_cmd_buf_begin_id": 163,
+            "slice_pass_start_id": 90,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 163,
+            "slice_pass_start_id": 93,
+            "slice_pass_count": 1
+        }
+    ],
+    "FantasyKingdom_4.0/1080x2400/highsetting_zoomedin_GDRon_GPUOon": [
+        {
+            "slice_cmd_buf_begin_id": 167,
+            "slice_pass_start_id": 132,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 167,
+            "slice_pass_start_id": 116,
+            "slice_pass_count": 1
+        }
+    ],
+    "Anki_20220621/1920x1080/sponza_novrs": [
+        {
+            "begin_gid": 4280087,
+            "end_gid": 4280089
+        },
+        {
+            "begin_gid": 4280126,
+            "end_gid": 4280126
+        }
+    ],
+    "TencentArenaBreakout_0.3.5183/2400x1080/aqtw_tvstation_reflection_rq": [
+        {
+            "begin_gid": 4630648,
+            "end_gid": 4631428
+        }
+    ],
+    "TencentArenaBreakout_0.3.5183/2400x1080/aqtw_farmland_shadow_rq": [
+        {
+            "begin_gid": 2021207,
+            "end_gid": 2022313
+        },
+        {
+            "begin_gid": 2022319,
+            "end_gid": 2022319
+        }
+    ],
+    "mtkInfinityNikki_20250227/720x1600/terrace_gfxr": [
+        {
+            "slice_cmd_buf_begin_id": 10817,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 10816,
+            "slice_pass_start_id": 87,
+            "slice_pass_count": 1
+        }
+    ],
+    "MoonlightBlade_0.0.170/2400x1080/town_outskirts": [
+        {
+            "begin_gid": 638348,
+            "end_gid": 639915
+        },
+        {
+            "begin_gid": 640057,
+            "end_gid": 640057
+        }
+    ],
+    "BoatAttack_2022.1.7f1/1920x1080/demo_flythrough_compatible_vulkan": [
+        {
+            "begin_gid": 2160460,
+            "end_gid": 2160462
+        }
+    ],
+    "3DMark_2.1.4703/2560x1440/wild_life_compatible_fixedfps10_vulkan64": [
+        {
+            "begin_gid": 2782065,
+            "end_gid": 2784341
+        },
+        {
+            "begin_gid": 2781482,
+            "end_gid": 2781482
+        }
+    ],
+    "mtkForestMonsters_2.0/2400x1080/shadow_omm_driver_2st_rq": [
+        {
+            "slice_cmd_buf_begin_id": 16,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        }
+    ],
+    "mtkForestMonsters_2.0/2400x1080/shadow_omm_driver_4st_rq": [
+        {
+            "slice_cmd_buf_begin_id": 16,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        }
+    ],
+    "mtkForestMonsters_2.0/2400x1080/simple_shadows_rq": [
+        {
+            "slice_cmd_buf_begin_id": 15,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        }
+    ],
+    "ABENCH/20220126/1280x720/stencil_culling_light_by_light_128": [
+        {
+            "begin_gid": 535363,
+            "end_gid": 537234
+        }
+    ],
+    "ABENCH/20220126/1280x720/no_stencil_culling_fullscreen_128": [
+        {
+            "begin_gid": 349360,
+            "end_gid": 350080
+        }
+    ],
+    "ABENCH/20220126/1280x720/no_stencil_culling_back_face_128": [
+        {
+            "begin_gid": 1118827,
+            "end_gid": 1120059
+        }
+    ],
+    "ABENCH/20220126/1280x720/stencil_culling_face_by_face_128": [
+        {
+            "begin_gid": 986129,
+            "end_gid": 988000
+        }
+    ],
+    "3DMark_RC/1080x2322/steelnomadlight_fixedfps5": [
+        {
+            "slice_cmd_buf_begin_id": 2195,
+            "slice_pass_start_id": 2,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 2191,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 2189,
+            "slice_pass_start_id": 3,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 2195,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 2189,
+            "slice_pass_start_id": 4,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 2189,
+            "slice_pass_start_id": 5,
+            "slice_pass_count": 1
+        }
+    ],
+    "Fortnite_28.10.0/1400x632/mountain_town_vulkan": [
+        {
+            "slice_cmd_buf_begin_id": 53268,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 53267,
+            "slice_pass_start_id": 17,
+            "slice_pass_count": 1
+        }
+    ],
+    "3DMark_1.0/3200x1440/wildlife_extreme": [
+        {
+            "begin_gid": 472374,
+            "end_gid": 477375
+        },
+        {
+            "begin_gid": 470089,
+            "end_gid": 470089
+        }
+    ],
+    "UnrealNanite_06.2024/720x1520/mobile_stock": [
+        {
+            "slice_cmd_buf_begin_id": 3467,
+            "slice_pass_start_id": 26,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 3467,
+            "slice_pass_start_id": 1,
+            "slice_pass_count": 1
+        }
+    ],
+    "UnrealNanite_06.2024/720x1520/mobileTwo_optimized_no_compression": [
+        {
+            "slice_cmd_buf_begin_id": 4575,
+            "slice_pass_start_id": 78,
+            "slice_pass_count": 1
+        },
+        {
+            "slice_cmd_buf_begin_id": 4572,
+            "slice_pass_start_id": 12,
+            "slice_pass_count": 1
+        }
+    ]
+}

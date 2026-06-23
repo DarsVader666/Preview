@@ -1,0 +1,144 @@
+{
+    "name" : "General Pipeline Layer for for ARM (Stable)",
+    "description" : "A general pipeline is used to execute multiple plugins concurrently, supporting configuration and execution of internal plugins. However, it does not support enabling the trace_slice plugin.",
+    "stages" : [
+        {
+            "mainline_id" : "LOAD_CONFIG_DYNC",
+            "name" : "StageLoadConfigDync",
+            "attribute" : {
+                "alias" : "StageLoadNeededConfigs"
+            }
+        },
+        {
+            "mainline_id" : "UPDATE_CONFIGS_WITH_JQ",
+            "name" : "StageUpdateConfigsWithJQExpr",
+            "attribute" : {
+                "alias" : "StageUpdateConfigsWithJQExpr",
+                "config_home_path" : "${workspace}"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_ENV_BEFORE_START",
+            "name" : "StageOperateLepusEnvironment",
+            "attribute" : {
+                "alias" : "StageDisableLepusLayer",
+                "manifest_path" : "${remote_workspace}",
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_WORKSPACE_BEFORE_START",
+            "name" : "StageCleanUpRemoteWorkspace"
+        },
+        {
+            "mainline_id" : "INSERT_CUSTOM_ENV",
+            "name" : "StageOperateCustomEnvironment",
+            "attribute" : {
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "ENABLE_LAYER",
+            "name" : "StageOperateLepusEnvironment",
+            "attribute" : {
+                "alias" : "StageEnableLepusLayer",
+                "manifest_path" : "${remote_workspace}",
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "INSERT_LOAD_LIST",
+            "name" : "StageOperateLoadListEnvironment",
+            "attribute" : {
+                "alias" : "StageInsertLoadListEnvironment",
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "GET_TRACE_FILE",
+            "name" : "StageGetTraceFile",
+            "attribute" : {
+                "dest" : "${workspace}/replay.${content_type}"
+            }
+        },
+        {
+            "mainline_id" : "PUSH_FILES",
+            "name" : "StagePushFiles",
+            "attribute" : {
+                "src_dest_dict" : {
+                    "${lepus_home}/bin/arm64/gfxrecon-replay" : "${remote_workspace}/gfxrecon-replay",
+                    "${lepus_home}/bin/arm64/vkreplay" : "${remote_workspace}/vkreplay",
+                    "${lepus_home}/lib/arm64/liblepus_core.so" : "${remote_workspace}/liblepus_core.so",
+                    "${lepus_home}/lib/arm64/libVkLayer_arm_lepus.so" : "${remote_workspace}/libVkLayer_arm_lepus.so",
+                    "${lepus_home}/lib/arm64/VkLayer_arm_lepus.json" : "${remote_workspace}/VkLayer_arm_lepus.json",
+                    "${lepus_home}/lib/arm64/libplugin_*.so" : "${remote_workspace}",
+                    "${workspace}/replay.${content_type}" : "${remote_workspace}/replay.${content_type}",
+                    "${workspace}/config_*.json" : "${remote_workspace}",
+                    "${workspace}/lepus_plugin_*_manifest.json" : "${remote_workspace}"
+                }
+            }
+        },
+        {
+            "mainline_id" : "REPLAY_TRACE",
+            "name" : "StageReplayTrace",
+            "attribute" : {
+                "app_args_dict" : {
+                    "vktrace" :"-headless true -o ${remote_workspace}/replay.${content_type}",
+                    "gfxr" : "--wsi headless -m rebind --remove-unsupported --trace-file ${remote_workspace}/replay.${content_type}"
+                }
+            }
+        },
+        {
+            "mainline_id" : "PULL_FILES",
+            "name" : "StagePullAllOutputs"
+        },
+        {
+            "mainline_id" : "INIT_FILE_BUNDLE",
+            "name" : "StageInitFileBundle"
+        },
+        {
+            "mainline_id" : "INIT_REPORT_BUNDLE",
+            "name" : "StageInitReport"
+        },
+        {
+            "mainline_id" : "MERGE_DEBUG_MARKER_OBJECT_NAMES",
+            "name" : "StageMergeDebugMarkerObjectNames"
+        },
+        {
+            "mainline_id" : "DISABLE_LAYER",
+            "name" : "StageOperateLepusEnvironment",
+            "attribute" : {
+                "alias" : "StageDisableLepusLayer",
+                "manifest_path" : "${remote_workspace}",
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "INSERT_LOAD_LIST",
+            "name" : "StageOperateLoadListEnvironment",
+            "attribute" : {
+                "alias" : "StageCleanLoadListEnvironment",
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_CUSTOM_ENV",
+            "name" : "StageOperateCustomEnvironment",
+            "attribute" : {
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_WORKSPACE",
+            "name" : "StageCleanUpRemoteWorkspace"
+        },
+        {
+            "mainline_id" : "PIPELINE_END",
+            "name" : "StageDebug",
+            "attribute" : {
+                "alias" : "StagePipelineEndPlaceholder",
+                "test_text" : "Placeholder stage at the end of the pipeline."
+            }
+        }
+    ]
+}

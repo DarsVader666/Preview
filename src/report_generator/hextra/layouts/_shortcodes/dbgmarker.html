@@ -1,0 +1,412 @@
+{{- /*
+Refactored debug marker tree viewer shortcode (clean version).
+Usage:
+  {{< dbgmarker src="/path/to/debug_marker.json" frame="0" height="480px" >}}
+Optional nested pass data via .Inner YAML/JSON:
+passes:
+  - begin: 123
+    end: 150
+    name: Pass 00
+    link: /renderpass/frame_2700/pass_00/
+    children:
+      - gid: 130
+        name: vkCmdDrawIndexed(128,2)
+        link: /renderpass/frame_2700/pass_00/#draw_130
+
+Params:
+- src: Path/URL to JSON containing frames (required)
+- frame: Frame index string (optional; defaults to first frame)
+- height: CSS height for tree container (optional; default 400px)
+- id: Explicit id root (optional; auto-generated if omitted)
+- showColors: true|false (default true)
+- accent: border|dot|none (default border)
+- tintAlpha: 0-1 (default 0.18)
+- compact: true|false (default false)
+
+Removed features from original: keyboard navigation, duration display, details panel.
+*/ -}}
+
+{{- $src := .Get "src" | relURL -}}
+{{- $frame := .Get "frame" -}}
+{{- /* height param: if omitted => auto (fills viewport like sidebar / toc) */ -}}
+{{- $height := .Get "height" | default "auto" -}}
+{{- $id := .Get "id" | default (printf "dbgmarker-clean-%d" (now.UnixNano)) -}}
+{{- $showColors := .Get "showColors" | default "true" -}}
+{{- $accent := .Get "accent" | default "border" -}}
+{{- $tintAlpha := .Get "tintAlpha" | default "0.18" -}}
+{{- $compact := .Get "compact" | default "false" -}}
+
+{{- $inner := .Inner | strings.TrimSpace -}}
+{{- $payload := dict -}}
+{{- $parseError := "" -}}
+{{- if $inner -}}
+  {{- with transform.Unmarshal $inner -}}
+    {{- $payload = . -}}
+  {{- else -}}
+    {{- $parseError = "Invalid YAML/JSON in shortcode content" -}}
+  {{- end -}}
+{{- end -}}
+{{- /* New schema: commands array replacing passes/children tree.
+Example:
+commands:
+  - name: vkCmdDrawIndexed(23814, 1)
+    gid: 234994
+    link: /renderpass/frame_22/pass_193/#vkcmddrawindexed23814-1
+    pass:
+      name: Pass 193
+      link: /renderpass/frame_22/pass_193/
+*/ -}}
+{{- $commands := (index $payload "commands") | default slice -}}
+{{- $base := "" | relURL -}}
+{{- $resolvedCommands := slice -}}
+{{- range $c := $commands -}}
+  {{- $clink := $c.link -}}
+  {{- if and $clink (not (hasPrefix $clink "http")) -}}
+    {{- $clink = (print "/" (strings.TrimPrefix "/" $clink)) | relURL -}}
+  {{- end -}}
+  {{- $pass := $c.pass -}}
+  {{- $plink := cond (and $pass $pass.link) $pass.link "" -}}
+  {{- if and $plink (not (hasPrefix $plink "http")) -}}
+    {{- $plink = (print "/" (strings.TrimPrefix "/" $plink)) | relURL -}}
+  {{- end -}}
+  {{- $resolvedCommands = $resolvedCommands | append (dict "gid" $c.gid "name" $c.name "link" $clink "pass" (dict "name" (index $pass "name") "link" $plink)) -}}
+{{- end -}}
+
+<style>
+[data-dbgmarker="{{$id}}"] [data-role=tree] { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+[data-dbgmarker="{{$id}}"] .dbg-node { position:relative; display:flex; align-items:center; gap:6px; border-radius:4px; line-height:1.25; }
+[data-dbgmarker="{{$id}}"][data-compact=false] .dbg-node { padding:5px 6px; }
+[data-dbgmarker="{{$id}}"][data-compact=true] .dbg-node { padding:2px 4px; }
+[data-dbgmarker="{{$id}}"] .dbg-node:hover { background: var(--hx-hover-bg, rgba(0,0,0,0.04)); }
+@media (prefers-color-scheme: dark){ [data-dbgmarker="{{$id}}"] .dbg-node:hover { background: rgba(255,255,255,0.06); } }
+[data-dbgmarker="{{$id}}"] .dbg-accent { position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:3px 0 0 3px; background:var(--accent-color,transparent); }
+[data-dbgmarker="{{$id}}"][data-accent=dot] .dbg-accent { position:static; width:10px; height:10px; border-radius:50%; flex:0 0 auto; margin-right:2px; }
+[data-dbgmarker="{{$id}}"] .dbg-badge { font-size:10px; padding:2px 4px; line-height:1; border:1px solid rgba(0,0,0,0.3); border-radius:4px; background:rgba(255,255,255,0.7); color:#111; font-family:ui-monospace,monospace; }
+@media (prefers-color-scheme: dark){ [data-dbgmarker="{{$id}}"] .dbg-badge { background:rgba(255,255,255,0.1); color:#ddd; border-color:rgba(255,255,255,0.25); } }
+[data-dbgmarker="{{$id}}"] .dbg-meta { font-size:10px; color:#555; }
+@media (prefers-color-scheme: dark){ [data-dbgmarker="{{$id}}"] .dbg-meta { color:#aaa; } }
+[data-dbgmarker="{{$id}}"] .dbg-disclosure { width:14px; text-align:center; cursor:pointer; user-select:none; font-size:11px; }
+[data-dbgmarker="{{$id}}"] .dbg-selected { box-shadow:0 0 0 2px #228be6 inset; }
+[data-dbgmarker="{{$id}}"] .dbg-pass-link { text-decoration:underline; color:#0b7285; }
+@media (prefers-color-scheme: dark){ [data-dbgmarker="{{$id}}"] .dbg-pass-link { color:#63c5d3; } }
+[data-dbgmarker="{{$id}}"] .dbg-pass-badge { font-size:10px; padding:2px 4px; line-height:1; border:1px solid rgba(0,0,0,0.25); border-radius:4px; background:#e7f5ff; color:#055160; }
+@media (prefers-color-scheme: dark){ [data-dbgmarker="{{$id}}"] .dbg-pass-badge { background:#133447; border-color:#1c4b5c; color:#9ae7f1; } }
+[data-dbgmarker="{{$id}}"] .dbg-draw-link { text-decoration:none; color:#2b8a3e; }
+@media (prefers-color-scheme: dark){ [data-dbgmarker="{{$id}}"] .dbg-draw-link { color:#74d99b; } }
+[data-dbgmarker="{{$id}}"] .dbg-draw-link:hover { text-decoration:underline; }
+[data-dbgmarker="{{$id}}"] .dbg-draw-badge { font-size:10px; padding:2px 4px; line-height:1; border:1px solid rgba(0,0,0,0.25); border-radius:4px; background:#ebfbee; color:#0b3d12; }
+@media (prefers-color-scheme: dark){ [data-dbgmarker="{{$id}}"] .dbg-draw-badge { background:#163525; border-color:#1d4d33; color:#8ef2c3; } }
+/* Simplified auto height: rely on same min-height formula as article container (100vh - navbar) */
+[data-dbgmarker="{{$id}}"][data-auto-height=true]{
+  min-height:calc(100vh - var(--navbar-height));
+  display:flex;
+  flex-direction:column;
+}
+[data-dbgmarker="{{$id}}"] [data-role=tree]{
+  flex:1 1 auto;
+  min-height:0; /* allow flex shrink for overflow */
+}
+</style>
+<div id="{{$id}}" data-dbgmarker="{{$id}}" data-commands='{{ $resolvedCommands | jsonify }}' class="hextra-dbgmarker hx:mt-6 hx:text-xs hx:select-none hx:text-gray-800 hx:dark:text-gray-300 not-prose" {{ if ne $height "auto" }}style="--dbg-height: {{$height}};"{{ end }} data-auto-height="{{ eq $height "auto" | printf "%t" }}" data-accent="{{$accent}}" data-show-colors="{{$showColors}}" data-compact="{{$compact}}">
+  <div class="hx:flex hx:gap-3 hx:items-center hx:mb-2 hx:flex-wrap">
+    <label class="hx:flex hx:items-center hx:gap-1">Frame:
+      <select data-role="frame" class="hx:bg-transparent hx:border hx:border-gray-300 hx:dark:border-neutral-700 hx:rounded hx:px-1 hx:py-0.5"></select>
+    </label>
+    <label class="hx:flex hx:items-center hx:gap-1">Search:
+      <input data-role="search" type="text" placeholder="name..." class="hx:bg-transparent hx:border hx:border-gray-300 hx:dark:border-neutral-700 hx:rounded hx:px-1 hx:py-0.5"/>
+    </label>
+    <div class="hx:inline-flex hx:gap-1">
+      <button data-action="expand" class="hx:px-2 hx:py-0.5 hx:text-[11px] hx:border hx:border-gray-300 hx:rounded hover:hx:bg-gray-100 dark:hover:hx:bg-neutral-800">Expand</button>
+      <button data-action="collapse" class="hx:px-2 hx:py-0.5 hx:text-[11px] hx:border hx:border-gray-300 hx:rounded hover:hx:bg-gray-100 dark:hover:hx:bg-neutral-800">Collapse</button>
+    </div>
+    <span data-role="status" class="hx:text-[11px] hx:text-gray-600 hx:dark:text-gray-400"></span>
+  </div>
+  <div class="hx:flex hx:gap-2">
+  <div data-role="tree" role="tree" tabindex="0" aria-label="Debug marker tree" class="hx:relative hx:border hx:border-gray-200 hx:dark:border-neutral-800 hx:rounded hx:bg-white hx:dark:bg-neutral-900 hx:overflow-auto" {{ if ne $height "auto" }}style="flex:1 1 auto; height: var(--dbg-height);"{{ else }}style="flex:1 1 auto;"{{ end }}></div>
+  </div>
+</div>
+<script>
+(function(){
+  // -------- Parameters & constants --------
+  const rootId='{{ $id }}';
+  const src='{{ $src }}';
+  const initialFrame='{{ $frame }}';
+  const base='{{ $base }}';
+  const root=document.getElementById(rootId); if(!root) return;
+  const commandsRaw = JSON.parse(root.getAttribute('data-commands')||'[]');
+  const parseError='{{ $parseError }}';
+  const SOURCE_CB_VARIANTS=new Set(['c','cb','cmd','cmds','command','commandbuffer','command_buffer','command-buffer','command-buf','command-buff','cmdbuf','cmdbuffer']);
+
+  // -------- Element refs --------
+  // root already resolved above
+  const els={
+    frame:root.querySelector('[data-role=frame]'),
+    search:root.querySelector('[data-role=search]'),
+    tree:root.querySelector('[data-role=tree]'),
+    status:root.querySelector('[data-role=status]'),
+    expand:root.querySelector('[data-action=expand]'),
+    collapse:root.querySelector('[data-action=collapse]'),
+  };
+  const params={
+    showColors: root.dataset.showColors==='true',
+    accent: root.dataset.accent||'border',
+    tintAlpha: parseFloat('{{ $tintAlpha }}')||0.18,
+    compact: root.dataset.compact==='true'
+  };
+  const autoHeight = root.dataset.autoHeight==='true'; // now only used for CSS branch, no JS sizing logic
+
+  // -------- State containers --------
+  let frames={};
+  let normalized={};
+  let roots=[];
+  let collapsed=new Set();
+  let selectedId=null;
+  let commands=Array.isArray(commandsRaw)? commandsRaw : (typeof commandsRaw==='string'? (JSON.parse(commandsRaw||'[]')||[]) : []);
+
+  // -------- Utilities --------
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));}
+  // gidOf: chronological ordering key.
+  // For *_end nodes we must sort by their actual end/at gid, not the stored beginGid (which we keep for range context).
+  function gidOf(n){
+    if(!n) return Number.MAX_SAFE_INTEGER;
+    if(n.type && n.type.endsWith('_end')){
+      return (n.endGid ?? n.atGid ?? n.beginGid ?? Number.MAX_SAFE_INTEGER);
+    }
+    return (n.beginGid ?? n.atGid ?? n.endGid ?? Number.MAX_SAFE_INTEGER);
+  }
+  function resolveLink(href){
+    if(!href) return '#';
+    if(/^https?:\/\//.test(href)) return href;
+    const b = base.endsWith('/')? base : base + '/';
+    if(href.startsWith(b)) return href;
+    if(href.startsWith('/')) return b + href.replace(/^\/+/,'');
+    return b + href;
+  }
+  function sourceLabel(src){
+    if(!src) return '';
+    const low=String(src).trim().toLowerCase();
+    if(SOURCE_CB_VARIANTS.has(low)) return 'CB';
+    if(low==='queue') return 'QUEUE';
+    return escapeHtml(low[0]||'?').toUpperCase();
+  }
+  // Unified search matching: name OR (for commands) passName; also numeric equivalence (Pass 005 == Pass 5)
+  function searchMatches(n, q){
+    if(!q) return true;
+    const ql=q.toLowerCase();
+    const name=(n.name||'').toLowerCase();
+    if(name.includes(ql)) return true;
+    if(n.type==='command' && n.passName){
+      const pl=n.passName.toLowerCase();
+      if(pl.includes(ql)) return true;
+      // Numeric normalization: extract number after 'pass '
+      if(ql.startsWith('pass ')){
+        const qnum=ql.slice(5).replace(/^0+/,'');
+        const pnum=pl.startsWith('pass ')? pl.slice(5).replace(/^0+/,'') : null;
+        if(qnum && pnum && qnum===pnum) return true;
+      }
+    }
+    return false;
+  }
+
+  // -------- Data normalization --------
+  function normalizeFrame(index){
+    const f=frames[index]; if(!f){ normalized={}; roots=[]; return; }
+    normalized={}; roots=[]; collapsed.clear();
+    const items=f.items||[];
+    const nodesById={};
+    for(const raw of items){ const id=raw.region_id||raw.insert_id; nodesById[id]=raw; }
+    for(const id in nodesById){
+      const raw=nodesById[id];
+      const begin=raw.begin||null; const end=raw.end||null;
+      const beginGid=begin?.gid; const endGid=end?.gid; const atGid=raw.gid;
+      const isOpen= beginGid!=null && endGid==null;
+      const isEndOnly= beginGid==null && endGid!=null;
+      const ownerUid= begin?.uid ?? end?.uid;
+      const colorArr= Array.isArray(raw.color)? raw.color.slice(0,4) : null;
+      normalized[id]={ id, type:raw.type, name:raw.name, parentId:raw.parent_region_id, beginGid, endGid, atGid,
+        isOpen, isEndOnly, source:raw.source, extension:raw.extension, ownerUid, children:raw.children||[], color:colorArr };
+    }
+    for(const id in normalized){ if(!normalized[id].parentId) roots.push(id); }
+    for(const id in normalized){ normalized[id].children.sort((a,b)=>gidOf(normalized[a])-gidOf(normalized[b])); }
+    roots.sort((a,b)=>gidOf(normalized[a])-gidOf(normalized[b]));
+  }
+
+  // -------- Inject command nodes (flat commands with pass metadata) --------
+  function injectCommands(){
+    if(!Object.keys(normalized).length) return;
+    if(!Array.isArray(commands) || !commands.length) return; // nothing to do
+    // Build helper to find deepest containing region for a gid.
+    function deepestRegionForGid(gid){
+      let best=null;
+      function visit(id){
+        const n=normalized[id]; if(!n) return;
+        if(n.type==='region'){
+          const b=n.beginGid, e=n.endGid; // endGid may be null (open)
+            if(b!=null && gid>=b && (e==null || gid<=e)){
+              best=n; // candidate
+              for(const c of n.children){ visit(c); }
+            }
+        } else {
+          // Only descend into region children; others ignored
+          if(n.children){ for(const c of n.children){ visit(c);} }
+        }
+      }
+      for(const r of roots){ visit(r); }
+      return best;
+    }
+    let counter=0;
+    for(const cmd of commands){
+      const gid=cmd.gid; if(gid==null) continue;
+      const parentRegion=deepestRegionForGid(gid);
+      const id=`command_${gid}_${counter++}`;
+      const passMeta=cmd.pass||{};
+      normalized[id]={ id, type:'command', name:cmd.name||`Command ${gid}`, parentId: parentRegion? parentRegion.id : null,
+        beginGid: gid, endGid: gid, atGid: gid, isOpen:false, isEndOnly:false, source:'cmd', extension:null, ownerUid:null,
+        children:[], color:null, link: resolveLink(cmd.link), passName: passMeta.name||'', passLink: resolveLink(passMeta.link) };
+      if(parentRegion){ parentRegion.children.push(id); }
+      else { roots.push(id); }
+    }
+    // Resort children + roots chronologically
+    for(const id in normalized){ const n=normalized[id]; if(n.children && n.children.length){ n.children.sort((a,b)=>gidOf(normalized[a])-gidOf(normalized[b])); } }
+    roots.sort((a,b)=>gidOf(normalized[a])-gidOf(normalized[b]));
+  }
+
+  // -------- Rendering --------
+  function render(){
+    const query=els.search.value.trim().toLowerCase();
+    els.tree.innerHTML='';
+    const frag=document.createDocumentFragment();
+    const autoExpand=new Set();
+    if(query){
+      for(const id in normalized){ const n=normalized[id]; if(searchMatches(n,query)){ autoExpand.add(id); let p=n.parentId; while(p){ autoExpand.add(p); p=normalized[p]?.parentId; } } }
+    }
+    for(const r of roots){ renderNode(r,0,frag,query,autoExpand); }
+    els.tree.appendChild(frag);
+    updateStatus();
+  }
+
+  function renderNode(id,depth,container,query,autoExpand){
+    const n=normalized[id]; if(!n) return;
+    const selfMatch=searchMatches(n,query);
+    if(query && !selfMatch){
+      let desc=false; (function walk(x){for(const c of normalized[x].children){ if(searchMatches(normalized[c],query)){ desc=true; return; } walk(c);} })(id); if(!desc) return; }
+  const isCollapsed = collapsed.has(id) && !autoExpand.has(id);
+  const hasChildren = n.children.length>0;
+    const row=document.createElement('div');
+    row.className='dbg-node hx:cursor-pointer hx:flex hx:items-center hx:gap-1 hx:mb-0.5 hx:rounded';
+    if(n.isOpen) row.className+=' hx:outline hx:outline-dashed hx:outline-1 hx:outline-yellow-500';
+    if(n.isEndOnly) row.className+=' hx:bg-red-50 dark:hx:bg-red-900/30';
+
+    // Color handling
+    let accentEl=''; let colorTitle='';
+    if(params.showColors && n.color){
+      const [r,g,b,a]=n.color; const R=Math.round(r*255),G=Math.round(g*255),B=Math.round(b*255);
+      colorTitle=`rgba(${R},${G},${B},${a.toFixed(2)})`;
+      if(params.accent==='border'){
+        accentEl='<span class="dbg-accent" aria-hidden="true"></span>';
+        row.style.setProperty('--accent-color',`rgba(${R},${G},${B},${a})`);
+      } else if(params.accent==='dot'){
+        accentEl=`<span class="dbg-accent" style="background:rgba(${R},${G},${B},${a})" title="${colorTitle}" aria-hidden="true"></span>`;
+      } else if(params.accent==='none'){
+        row.style.background=`rgba(${R},${G},${B},${params.tintAlpha})`;
+      }
+    }
+
+  const collapsible = (n.type==='region');
+  const disclosure = collapsible && hasChildren ? `<span data-disclosure class="dbg-disclosure" aria-label="${isCollapsed?'Expand':'Collapse'}" aria-expanded="${!isCollapsed}" role="button">${isCollapsed?'+':'-'}</span>` : '<span class="dbg-disclosure"></span>';
+
+  const isCmdLike = (n.type==='command');
+  const badgeSrc = isCmdLike? '' : (n.source? `<span class="dbg-badge" title="source">${sourceLabel(n.source)}</span>`:'');
+  const badgeExt = isCmdLike? '' : (n.extension? `<span class="dbg-badge" title="extension">${escapeHtml(n.extension.replace('debug_','du:').toUpperCase())}</span>`:'');
+
+  // Effective visual depth: region_end visually aligns with its region_begin INCLUDING indentation.
+  // We previously subtracted 1 which caused misalignment in nested regions. Now keep same depth.
+  const visualDepth = depth;
+  const indent = `<span style="margin-left:${visualDepth*14}px"></span>`;
+    const nameSafe = escapeHtml(n.name||'(unnamed)');
+    let nameHtml = `<span class="hx:text-[11px]" title="${colorTitle}">${nameSafe}</span>`;
+    if(n.type==='region'){
+      nameHtml=`<span class="dbg-badge" title="Region ${n.beginGid}${n.endGid!=null?'-'+n.endGid:''}">R</span>${nameHtml}`;
+    } else if(n.type==='insert'){
+      nameHtml=`<span class="dbg-badge" title="Insert ${n.beginGid}">I</span>${nameHtml}`;
+    } else if(n.type==='command'){
+      const passPart = n.passName? `<a href="${escapeHtml(n.passLink||'#')}" class="dbg-pass-link" title="${escapeHtml(n.passName)}">${escapeHtml(n.passName)}</a>` : '<span class="dbg-pass-link" title="(no pass)">(pass?)</span>';
+      const cmdPart = `<a href="${escapeHtml(resolveLink(n.link||'#'))}" class="dbg-draw-link" title="GID ${n.beginGid}">${nameSafe}</a>`;
+      nameHtml = `<span class="dbg-draw-badge" title="Command GID ${n.beginGid}">${passPart}</span> ${cmdPart}`;
+    }
+
+    row.innerHTML = indent + disclosure + accentEl + badgeSrc + badgeExt + nameHtml;
+    row.dataset.id=id; row.setAttribute('role','treeitem'); row.setAttribute('aria-expanded', hasChildren?(!isCollapsed).toString():'false');
+    if(selectedId===id) row.classList.add('dbg-selected');
+
+    row.addEventListener('click',e=>{
+      if(e.target && e.target.dataset.disclosure!==undefined){ if(isCollapsed) collapsed.delete(id); else collapsed.add(id); render(); return; }
+      selectedId=id; updateStatus(); render();
+    });
+    row.addEventListener('dblclick',()=>{ if(!hasChildren) return; if(collapsed.has(id)) collapsed.delete(id); else collapsed.add(id); render(); });
+
+    container.appendChild(row);
+    if(!isCollapsed || autoExpand.has(id)){
+      for(const c of n.children){
+        const child=normalized[c];
+        renderNode(c,depth+1,container,query,autoExpand);
+      }
+    }
+  }
+
+  // -------- Status --------
+  function updateStatus(){
+    const count=Object.keys(normalized).length;
+    let extra='';
+    if(selectedId){
+      const n=normalized[selectedId];
+      let depth=0; let p=n.parentId; while(p){ depth++; p=normalized[p]?.parentId; }
+  const displayDepth = depth;
+      // Simplified gid display: begin-type shows beginGid, end-type shows endGid, others show their at/first gid.
+      let gidInfo='';
+      if(n.type==='region'){
+        if(n.beginGid!=null) gidInfo=String(n.beginGid);
+      } else if(n.type==='insert' || n.type==='command'){
+        const g = n.atGid ?? n.beginGid ?? n.endGid; if(g!=null) gidInfo=String(g);
+      } else {
+        const g = n.beginGid ?? n.atGid ?? n.endGid; if(g!=null) gidInfo=String(g);
+      }
+      extra=` | Selected: ${n.name||'(unnamed)'} depth=${displayDepth}${gidInfo? ' gid='+gidInfo:''}`;
+    }
+    els.status.textContent = count? `Nodes: ${count}${extra}` : 'No data';
+  }
+
+  // -------- Data loading --------
+  function loadFrames(){
+    if(parseError){
+      els.tree.innerHTML='<div class="hx:p-2 hx:text-orange-600 hx:dark:text-orange-400">Parse error: '+escapeHtml(parseError)+'</div>';
+      return;
+    }
+    fetch(src).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(json=>{
+        frames=json.frames||{};
+        const keys=Object.keys(frames).sort((a,b)=>parseInt(a)-parseInt(b));
+        els.frame.innerHTML='';
+        keys.forEach(k=>{ const opt=document.createElement('option'); opt.value=k; opt.textContent=k; els.frame.appendChild(opt); });
+        const target=(initialFrame && keys.includes(initialFrame))? initialFrame : keys[0];
+        els.frame.value=target;
+        normalizeFrame(target);
+        // Region end nodes no longer materialized; just inject commands.
+        injectCommands();
+        render();
+      })
+      .catch(err=>{ els.tree.innerHTML='<div class="hx:p-2 hx:text-red-600">Failed to load JSON: '+escapeHtml(err.message)+'</div>'; });
+  }
+
+  // -------- Event bindings --------
+  els.frame.addEventListener('change',()=>{ normalizeFrame(els.frame.value); selectedId=null; injectCommands(); render(); });
+  els.search.addEventListener('input',()=>{ render(); });
+  els.expand.addEventListener('click',()=>{ collapsed.clear(); render(); });
+  els.collapse.addEventListener('click',()=>{ collapsed=new Set(Object.keys(normalized)); render(); });
+
+
+  // -------- Init --------
+  loadFrames();
+  // No JS height computation needed; CSS handles layout with min-height formula.
+})();
+</script>

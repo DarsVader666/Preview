@@ -1,0 +1,59 @@
+{
+    "name" : "General Pipeline Binary for x64 (Root Only)",
+    "description" : "A binary pipeline supporting for Core Analyzer plugin.",
+    "stages" : [
+        {
+            "mainline_id" : "LOAD_CONFIG_DYNC",
+            "name" : "StageLoadConfigDync",
+            "attribute" : {
+                "alias" : "StageLoadNeededConfigs"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_ENV_BEFORE_START",
+            "name" : "StageOperateLepusEnvironment",
+            "attribute" : {
+                "manifest_path" : "${workspace}",
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "ENABLE_LAYER",
+            "name" : "StageOperateLepusEnvironment",
+            "attribute" : {
+                "manifest_path" : "${workspace}",
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "INSERT_LOAD_LIST",
+            "name" : "StageOperateEnvironment",
+            "attribute" : {
+                "key" : "LEPUS_PLUGIN_LOAD_LIST",
+                "value" : "CoreAnalyzer:ImageSnapshot",
+                "operate" : "insert"
+            }
+        },
+        {
+            "mainline_id" : "RUN_BINARY_APP",
+            "name" : "StageRunBinaryApp"
+        },
+        {
+            "mainline_id" : "DISABLE_LAYER",
+            "name" : "StageOperateLepusEnvironment",
+            "attribute" : {
+                "manifest_path" : "${workspace}",
+                "operate" : "clean"
+            }
+        },
+        {
+            "mainline_id" : "CLEAN_LOAD_LIST",
+            "name" : "StageOperateEnvironment",
+            "attribute" : {
+                "key" : "LEPUS_PLUGIN_LOAD_LIST",
+                "value" : "CoreAnalyzer:ImageSnapshot",
+                "operate" : "clean"
+            }
+        }
+    ]
+}

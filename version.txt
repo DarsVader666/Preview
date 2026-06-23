@@ -1,0 +1,5 @@
+Version: preview
+    - Lepus Repo Commit Id: fb8c137485198abe172b240339e5e38b980423e9
+    - Service Repo Commit Id: 96d64c4b608fa16c713f5b12c02948a6145715e4
+    - Build Targets: x64 android arm64
+    - Build Date: 2026-06-22 02:56:13 UTC

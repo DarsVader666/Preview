@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lepus Deploy Wizard</title>
+  <style>
+    body {
+      margin: 20px;
+      font-size: 0.8em; 
+      height: 100vh; 
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .section-title {
+      font-size: 1.0em;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .file-input-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .file-input-label {
+      width: 120px; 
+      margin-right: 0x; 
+    }
+    .file-input {
+      display: none;
+    }
+    .file-path {
+      margin-left: 10px;
+      font-size: 0.9em;
+      color: #555;
+    }
+    .deploy-button, .launch-button {
+      padding: 5px 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 3px;
+    }
+    .file-path-input {
+      border: 1px solid #ccc;
+      padding: 5px;
+      width: calc(100% - 140px);
+      margin-left: 4px;
+    }
+    .path-settings, .build-settings {
+      border: 1px solid #ccc;
+      padding: 10px;
+      background-color: #f9f9f9;
+      margin-bottom: 20px;
+      width: 100%; 
+      box-sizing: border-box; 
+    }
+    .build-options {
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      background-color: #f1f1f1;
+      margin-left: 14px; 
+    }
+    .disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .log-window {
+      display: block; 
+      flex-grow: 1; 
+      border: 1px solid #ccc; 
+      background-color: #f9f9f9; 
+      overflow-y: scroll; 
+      margin: 20px 0;
+      margin-bottom: 40px;
+    }
+    .log-content {
+      white-space: pre-wrap;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="section-title">Path Settings</div>
+  <div class="path-settings">
+    <div class="file-input-container">
+      <label class="file-input-label" for="service_home_path">Service Home</label>
+      <input type="file" id="service_home_path" class="file-input" webkitdirectory>
+      <input type="text" id="service_home_path_display" class="file-path-input" readonly onclick="browseFile('service_home_path')">
+    </div>
+    <div class="file-input-container">
+      <label class="file-input-label" for="output_entry_path">Output Entry</label>
+      <input type="file" id="output_entry_path" class="file-input" webkitdirectory>
+      <input type="text" id="output_entry_path_display" class="file-path-input" readonly onclick="browseFile('output_entry_path')">
+    </div>
+    <div class="file-input-container">
+      <label class="file-input-label" for="standard_content_repo">Trace Repo</label>
+      <input type="file" id="standard_content_repo" class="file-input" webkitdirectory>
+      <input type="text" id="standard_content_repo_display" class="file-path-input" readonly onclick="browseFile('standard_content_repo')">
+    </div>
+    <div class="file-input-container">
+      <label class="file-input-label" for="custom_content_repo">Custom Trace Repo</label>
+      <input type="file" id="custom_content_repo" class="file-input" webkitdirectory>
+      <input type="text" id="custom_content_repo_display" class="file-path-input" readonly onclick="browseFile('custom_content_repo')">
+    </div>
+  </div>
+
+  <div class="section-title">Build Settings</div>
+  <div class="build-settings">
+    <input type="checkbox" id="build" onclick="toggleTargetOptions()"> Build
+    <div id="build-options" class="build-options">
+      <label>Targets:</label>
+      <label><input type="checkbox" value="x86"> x86</label>
+      <label><input type="checkbox" value="x64"> x64</label>
+      <label><input type="checkbox" value="arm32"> arm32</label>
+      <label><input type="checkbox" value="arm64"> arm64</label>
+      <label><input type="checkbox" value="android32"> android32</label>
+      <label><input type="checkbox" value="android"> android</label>
+      <br>
+      <label>Docker Env:</label>
+      <select id="docker_env_options">
+        <option value="20">20</option>
+        <option value="24">24</option>
+      </select>
+    </div>
+  </div>
+  <br>
+  <div>
+    <button id="deploy" class="deploy-button">Deploy</button>
+    <button id="launch" class="launch-button" hidden>Launch Lepus</button>
+  </div>
+  <div id="log-window" class="log-window">
+    <div id="log-content" class="log-content"></div>
+  </div>
+  <script>
+    const cachePath = './deploy_config.cache.json';
+    document.getElementById('deploy').addEventListener('click', async () => {
+        const serviceHomePath = document.getElementById('service_home_path_display').value;
+        const outputEntryPath = document.getElementById('output_entry_path_display').value;
+        const standardContentRepo = document.getElementById('standard_content_repo_display').value;
+        const customContentRepo = document.getElementById('custom_content_repo_display').value;
+
+        if (!serviceHomePath || !outputEntryPath || !standardContentRepo || !customContentRepo) {
+            alert('Please complete all path settings.');
+            return;
+        }
+
+        const config = {
+            service_home_path: serviceHomePath,
+            output_entry_path: outputEntryPath,
+            standard_content_repo: standardContentRepo,
+            custom_content_repo: customContentRepo
+        };
+
+        const configPath = `${serviceHomePath}/configs/deploy_config.json`;
+        try {
+            await window.electron.ipcRenderer.invoke('write-file', configPath, JSON.stringify(config, null, 4));
+            await window.electron.ipcRenderer.invoke('write-file', cachePath, JSON.stringify(config, null, 4));
+            let command = `${serviceHomePath}/deploy_service.sh --config ${configPath}`;
+            if (document.getElementById('build').checked) {
+                const buildTargets = Array.from(document.querySelectorAll('#build-options input[type="checkbox"]:checked'))
+                    .map(input => input.value)
+                    .join(', ');
+                const dockerEnv = document.getElementById('docker_env_options').value;
+                command += ` --build ${buildTargets}"`;
+            }
+
+            const logWindow = document.getElementById('log-window');
+            const logContent = document.getElementById('log-content');
+            logWindow.style.display = 'block';
+            logContent.textContent = 'Deploying...\n';
+            const result = await window.electron.ipcRenderer.invoke('run-deploy-script', command);
+            if (result.success) {
+                logContent.textContent += 'Deployment completed successfully!\n';
+                document.getElementById('launch').removeAttribute('hidden');
+                document.getElementById('deploy').setAttribute('hidden', true);
+            } else {
+                logContent.textContent += 'Deployment failed. Please check the console for more details.\n';
+            }
+        } catch (error) {
+            console.error('Failed to deploy:', error);
+            alert('Failed to deploy.');
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const serviceHomePath = document.getElementById('service_home_path_display').value;
+        try {
+            const cacheConfig = await window.electron.ipcRenderer.invoke('read-file', cachePath);
+            const config = JSON.parse(cacheConfig);
+            document.getElementById('service_home_path_display').value = config.service_home_path || '';
+            document.getElementById('output_entry_path_display').value = config.output_entry_path || '';
+            document.getElementById('standard_content_repo_display').value = config.standard_content_repo || '';
+            document.getElementById('custom_content_repo_display').value = config.custom_content_repo || '';
+        } catch (error) {
+            console.error('Failed to read cache configuration:', error);
+            document.getElementById('service_home_path_display').value = '';
+            document.getElementById('output_entry_path_display').value = '';
+            document.getElementById('standard_content_repo_display').value = '';
+            document.getElementById('custom_content_repo_display').value = '';
+        }
+
+        window.electron.ipcRenderer.on('deploy-log', (event, log) => {
+            const logContent = document.getElementById('log-content');
+            logContent.textContent += log;
+        });
+
+        document.getElementById('launch').addEventListener('click', () => {
+            window.electron.ipcRenderer.send('launch-main-window');
+            window.close();
+        });
+    });
+
+    async function browseFile(inputId) {
+        const result = await window.electron.ipcRenderer.invoke('show-dialog', 'open', {
+            properties: ['openDirectory']
+        });
+        const displayElement = document.getElementById(`${inputId}_display`);
+        if (result.filePaths.length > 0) {
+            displayElement.value = result.filePaths[0];
+        } 
+    }
+
+    function toggleTargetOptions() {
+      const targetOptions = document.getElementById('build-options');
+      const isChecked = document.getElementById('build').checked;
+      targetOptions.classList.toggle('disabled', !isChecked);
+      const inputs = targetOptions.querySelectorAll('input, select');
+      inputs.forEach(input => input.disabled = !isChecked);
+    }
+
+    toggleTargetOptions();
+  </script>
+</body>
+</html>

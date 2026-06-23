@@ -1,0 +1,558 @@
+{
+    "GFXBench50_pc2/2560x1440/aztec_high_100ms": {
+        "tier": 1,
+        "priority": 100,
+        "tags": [
+            "3D_high_end",
+            "CLIENTPRS-177",
+            "CPU-index",
+            "vulkan-64bit",
+            "Automotive-Benchmark"
+        ]
+    },
+    "StarRail_2.2/1080x2400/admin_district_vk": {
+        "tier": 1,
+        "priority": 100,
+        "tags": [
+            "CPU-index",
+            "gfxreconstruct",
+            "mali-only"
+        ]
+    },
+    "3DMark_RC/1080x2322/steelnomadlight_fixedfps5": {
+        "tier": 1,
+        "priority": 100,
+        "tags": [
+            "CPU-index",
+            "gfxreconstruct",
+            "non-deterministic",
+            "mali-only"
+        ]
+    },
+    "Mori_1.0.0/1600x720/outside": {
+        "tier": 1,
+        "priority": 100,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic"
+        ]
+    },
+    "Mori_1.0.0/1600x720/tree_hollow_raytracing": {
+        "tier": 1,
+        "priority": 100,
+        "tags": [
+            "CPU-index",
+            "gfxreconstruct",
+            "non-deterministic",
+            "ray_query",
+            "RT_tracking"
+        ]
+    },
+    "mtkZenlessZoneZero_20250121_v1.5/1800x810/stand": {
+        "tier": 1,
+        "priority": 100,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only",
+            "mtk",
+            "restricted"
+        ]
+    },
+    "3DMark_2.6.5005/1440x2560/solarbayExtreme_rq_5fps": {
+        "tier": 1,
+        "priority": 100,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only",
+            "non-deterministic",
+            "ray_query"
+        ]
+    },
+    "GenshinImpact_5.8.0/1920x864/xumi_run": {
+        "tier": 1,
+        "priority": 100,
+        "tags": [
+            "gfxreconstruct"
+        ]
+    },
+    "GFXBench50_pc2/1920x1080/aztec_normal_100ms": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "3D_high_end",
+            "Automotive-Benchmark",
+            "CLIENTPRS-394",
+            "CLIENTPRS-394-HIGHPRIO",
+            "vulkan-64bit"
+        ]
+    },
+    "3DMark_1.0/3200x1440/wildlife_extreme": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "non-deterministic",
+            "vulkan-64bit",
+            "Automotive-Benchmark"
+        ]
+    },
+    "MoonlightBlade_0.0.170/2400x1080/town_outskirts": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "mali-only",
+            "non-deterministic",
+            "vrs",
+            "vulkan-64bit",
+            "CPU-index"
+        ]
+    },
+    "3DMark_2.3/1080x2268/solarbay_rq_devicebuild_5fps_gfxr": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "mali-only",
+            "ray_query",
+            "RT_tracking",
+            "gfxreconstruct"
+        ]
+    },
+    "mtkZenlessZoneZero_20241015/1800x810/lumina_square_run": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "CPU-index",
+            "gfxreconstruct",
+            "non-deterministic",
+            "mali-only",
+            "mtk",
+            "restricted"
+        ]
+    },
+    "GPUScore_1.0/2322x1080/breakinglimit_5fps": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic",
+            "mali-only",
+            "ray_query",
+            "RT_tracking"
+        ]
+    },
+    "InfinityNikki_1.2.4/720x1600/wishtown": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic"
+        ]
+    },
+    "CyberRoom_1.1.1/1352x600/inside_hwRT": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic",
+            "ray_query",
+            "RT_tracking"
+        ]
+    },
+    "3DMark_2.6.5005/1440x2560/solarbayExtreme_rtp_5fps": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only",
+            "non-deterministic",
+            "ray_tracing_pipeline"
+        ]
+    },
+    "GPUScore_2.0.6/2268x1080/invitro2_omm": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "gfxreconstruct",
+            "ray_query",
+            "mali-only"
+        ]
+    },
+    "Antutu3DBench_11_OB4/1080x2424/coastlinehd_offscreen_10fps": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic"
+        ]
+    },
+    "Antutu3DBench_11_OB4/1080x2408/seasons_offscreen_10fps": {
+        "tier": 2,
+        "priority": 99,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only",
+            "non-deterministic"
+        ]
+    },
+    "3DMark_2.1.4703/2560x1440/wild_life_compatible_fixedfps10_vulkan64": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "CLIENTPRS-394",
+            "non-deterministic",
+            "vulkan-64bit",
+            "Automotive-Benchmark"
+        ]
+    },
+    "BoatAttack_2022.1.7f1/1920x1080/demo_flythrough_compatible_vulkan": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "vulkan-64bit",
+            "Automotive-Demo"
+        ]
+    },
+    "mtkCrystalBunny_20230106/720x1508/720p_defer_rq_gfxr": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "customer",
+            "gfxreconstruct",
+            "mali-only",
+            "mtk",
+            "ray_query",
+            "restricted"
+        ]
+    },
+    "ABENCH_20220126/1280x720/no_stencil_culling_fullscreen_128": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "vulkan-64bit"
+        ]
+    },
+    "ABENCH_20220126/1280x720/no_stencil_culling_back_face_128": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "vulkan-64bit"
+        ]
+    },
+    "ABENCH_20220126/1280x720/stencil_culling_light_by_light_128": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "vulkan-64bit"
+        ]
+    },
+    "ABENCH_20220126/1280x720/stencil_culling_face_by_face_128": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "vulkan-64bit"
+        ]
+    },
+    "mtkMoonlightblade_20220303/2400x1080/dong_yue": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "customer",
+            "mali-only",
+            "mtk",
+            "non-deterministic",
+            "restricted",
+            "vulkan-64bit"
+        ]
+    },
+    "Anki_20220621/1920x1080/sponza_novrs": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "non-deterministic",
+            "vulkan-64bit",
+            "Automotive-Demo"
+        ]
+    },
+    "Antutu3DBench_10.0.5_OB5/2280x1080/blur": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "vulkan-64bit"
+        ]
+    },
+    "Antutu3DBench_10.0.5_OB5/2280x1080/fisheye": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "vulkan-64bit"
+        ]
+    },
+    "GPUScore_1.0/1280x720/relic_of_life_rq_devicebuild_gfxr": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "mali-only",
+            "ray_query",
+            "RT_tracking",
+            "gfxreconstruct"
+        ]
+    },
+    "GPUScore_1.0/1280x720/expedition_rq_devicebuild_gfxr": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "mali-only",
+            "ray_query",
+            "gfxreconstruct"
+        ]
+    },
+    "Roblox_2.543.567/675x1450/brokenbonesIV_vulkan": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "vulkan-64bit"
+        ]
+    },
+    "TencentCallOfDutyMobile_20221109/1532x720/warzone_RayQuery_devicebuild": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "mali-only",
+            "non-deterministic",
+            "ray_query",
+            "vulkan-64bit"
+        ]
+    },
+    "Antutu3DBench_10.0.1_beta4/2400x1080/seasons_fastforward2offscreen": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "mali-only",
+            "non-deterministic",
+            "vulkan-64bit",
+            "Automotive-Benchmark"
+        ]
+    },
+    "Antutu3DBench_10.0.1_beta4/2400x1080/coastlineHD_fastforward2offscreen": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "non-deterministic",
+            "mali-only",
+            "vulkan-64bit",
+            "Automotive-Benchmark"
+        ]
+    },
+    "GPUScore_1.0.0/2560x1440/expedition_vrs_targetfps10": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "vrs",
+            "vulkan-64bit",
+            "Automotive-Benchmark"
+        ]
+    },
+    "LineageW_1.6.16/1528x688/gameplay": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "vulkan-64bit"
+        ]
+    },
+    "SkyChildrenOfTheLight_0.23.1/2400x1080/beach_run": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic",
+            "Automotive-Gaming",
+            "MDI"
+        ]
+    },
+    "Justice_1.2.1/1080x2400/fsr_gpu_driven": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "mali-only",
+            "vulkan-64bit"
+        ]
+    },
+    "TencentArenaBreakout_0.3.5183/2400x1080/aqtw_tvstation_reflection_rq": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "mali-only",
+            "ray_query",
+            "RT_tracking",
+            "vulkan-64bit"
+        ]
+    },
+    "TencentArenaBreakout_0.3.5183/2400x1080/aqtw_farmland_shadow_rq": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "mali-only",
+            "ray_query",
+            "RT_tracking",
+            "vulkan-64bit"
+        ]
+    },
+    "SmartGI_09032024/1504x720/nanomesh_withCSM": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic",
+            "restricted"
+        ]
+    },
+    "SmartGI_09032024/1504x720/nanomesh_noCSM": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic",
+            "restricted"
+        ]
+    },
+    "ZenlessZoneZero_1.0.0/810x1800/lumina_square": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "vulkan-64bit",
+            "mali-only"
+        ]
+    },
+    "ZenlessZoneZero_1.0.0/810x1800/battle": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "vulkan-64bit",
+            "non-deterministic",
+            "mali-only"
+        ]
+    },
+    "mtkForestMonsters_2.0/2400x1080/simple_shadows_rq": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "customer",
+            "gfxreconstruct",
+            "mali-only",
+            "mtk",
+            "OMM_tracking",
+            "ray_query",
+            "restricted"
+        ]
+    },
+    "mtkForestMonsters_2.0/2400x1080/shadow_omm_driver_2st_rq": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "customer",
+            "gfxreconstruct",
+            "mali-only",
+            "mtk",
+            "OMM_tracking",
+            "ray_query",
+            "restricted",
+            "RT_tracking"
+        ]
+    },
+    "mtkForestMonsters_2.0/2400x1080/shadow_omm_driver_4st_rq": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "customer",
+            "gfxreconstruct",
+            "mali-only",
+            "mtk",
+            "OMM_tracking",
+            "ray_query",
+            "restricted",
+            "RT_tracking"
+        ]
+    },
+    "UnrealNanite_06.2024/720x1520/mobile_stock": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only"
+        ]
+    },
+    "UnrealNanite_06.2024/720x1520/mobileTwo_optimized_no_compression": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only"
+        ]
+    },
+    "mtkMihoyo2026ProjectA_29082024/1544x720/multidrawoff": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only",
+            "customer",
+            "non-deterministic",
+            "restricted",
+            "mtk"
+        ]
+    },
+    "3DMark_1.0.2.1/1080x2322/punta_2state_fixFps5": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only",
+            "non-deterministic",
+            "OMM_tracking",
+            "ray_query",
+            "RT_tracking"
+        ]
+    },
+    "Fortnite_28.10.0/1400x632/mountain_town_vulkan": {
+        "tier": 3,
+        "priority": 98,
+        "tags": [
+            "Automotive-Gaming",
+            "CPU-index",
+            "gfxreconstruct"
+        ]
+    },
+    "FantasyKingdom_4.0/1080x2400/highsetting_zoomedin_GDRon_GPUOoff": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only"
+        ]
+    },
+    "FantasyKingdom_4.0/1080x2400/highsetting_zoomedin_GDRon_GPUOon": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "gfxreconstruct",
+            "mali-only"
+        ]
+    },
+    "mtkInfinityNikki_20250227/720x1600/terrace_gfxr": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic"
+        ]
+    },
+    "mtkSummonersWarChronicles_20241105/2400x1080/destroyed_wagon": {
+        "tier": 3,
+        "priority": 97,
+        "tags": [
+            "gfxreconstruct",
+            "non-deterministic",
+            "mtk",
+            "restricted"
+        ]
+    }
+}

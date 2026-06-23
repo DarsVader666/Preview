@@ -1,0 +1,13 @@
+numpy==2.2.5
+Pillow==10.4.0
+matplotlib==3.10.3
+atlassian_python_api==3.41.14
+beautifulsoup4==4.12.3
+graphviz==0.20.3
+networkx==3.1
+pandas==2.2.3
+jsonpath-ng==1.7.0
+paramiko==3.5.1
+scp==0.15.0
+pyyaml==6.0.2
+setuptools==80.9.0
